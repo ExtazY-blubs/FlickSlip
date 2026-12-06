@@ -1,0 +1,64 @@
+name: Build DeskCast Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    name: Compile Installable DeskCast APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Set up Java 21 (Android Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install web dependencies
+        run: npm ci
+
+      - name: Build DeskCast frontend bundle
+        run: npm run build
+
+      - name: Install Capacitor Android tooling
+        run: npm install --no-save @capacitor/core@^7.0.0 @capacitor/cli@^7.0.0 @capacitor/android@^7.0.0
+
+      - name: Generate Android project & sync web assets
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+          node scripts/configure-android-apk.mjs
+
+      - name: Compile installable APK (Gradle)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Rename APK for easy sideloading
+        run: |
+          mkdir -p apk-output
+          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/DeskCast-Nothing3aPro.apk
+
+      - name: Upload DeskCast Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DeskCast-Android-APK
+          path: apk-output/DeskCast-Nothing3aPro.apk
+          retention-days: 30

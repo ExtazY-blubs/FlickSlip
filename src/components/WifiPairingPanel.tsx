@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Copy, RefreshCw, Smartphone, Speaker, Wifi } from 'lucide-react';
+import { Check, Copy, Download, RefreshCw, Smartphone, Speaker, Wifi } from 'lucide-react';
 import {
   QUALITY_PRESETS,
   type AudioOutputMode,
@@ -57,29 +57,30 @@ export function WifiPairingPanel({
   };
 
   return (
-    <div className="flex-1 overflow-y-auto p-6 bg-[#F5F5F2] dark:bg-[#090A0D]">
+    <div className="flex-1 overflow-y-auto p-6 bg-[#F4F4F0] dark:bg-[#08090C]">
       <div className="max-w-5xl mx-auto flex flex-col gap-6">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#DCDCD4] dark:border-[#242834] pb-5">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#DCDCD4] dark:border-[#202430] pb-5">
           <div>
             <h1 className="text-xl font-semibold text-[#111318] dark:text-[#F5F5F2] tracking-tight">
-              Same Wi-Fi Network Mirroring
+              Same Wi-Fi Mirroring &amp; Android APK
             </h1>
             <p className="text-sm text-[#5A606E] dark:text-[#9499A6] mt-1">
-              Peer-to-peer WebRTC streaming over your local Wi-Fi router with zero playout buffering.
+              Pair over your local 5 GHz Wi-Fi network or build the installable Nothing Phone (3a) Pro Android APK via GitHub Actions.
             </p>
           </div>
 
           <button
             type="button"
             onClick={onOpenSenderHere}
-            className="h-9 px-3.5 rounded-lg bg-white dark:bg-[#181B22] hover:bg-[#ECECE6] dark:hover:bg-[#222631] border border-[#DCDCD4] dark:border-[#2A2F3D] text-xs font-medium text-[#111318] dark:text-[#E2E4EA] transition-colors whitespace-nowrap shrink-0"
+            className="h-9 px-3.5 rounded-lg bg-white dark:bg-[#171A22] hover:bg-[#EAEAE4] dark:hover:bg-[#202430] border border-[#DCDCD4] dark:border-[#292E3C] text-xs font-medium text-[#111318] dark:text-[#E2E4EA] transition-colors whitespace-nowrap shrink-0"
           >
-            Preview Phone Sender View
+            Preview Phone APK UI
           </button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <section className="lg:col-span-5 rounded-xl bg-white dark:bg-[#111318] border border-[#DCDCD4] dark:border-[#242834] p-6 flex flex-col gap-5">
+          {/* QR & Pairing Card */}
+          <section className="lg:col-span-5 studio-panel rounded-2xl bg-white dark:bg-[#111318] border border-[#DCDCD4] dark:border-[#222633] p-6 flex flex-col gap-5">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold text-[#111318] dark:text-[#F5F5F2]">Pair Your Phone</h2>
               <button
@@ -93,7 +94,7 @@ export function WifiPairingPanel({
             </div>
 
             <div className="flex justify-center py-2">
-              <QrCodeBox value={senderUrl} size={204} />
+              <QrCodeBox value={senderUrl} size={196} />
             </div>
 
             <div className="text-center">
@@ -104,12 +105,12 @@ export function WifiPairingPanel({
               <p className="text-xs text-[#6B7180] dark:text-[#7F8594] mt-2">
                 {peerConnected
                   ? `Connected to ${peerMeta?.deviceName || 'Mobile Device'} (${peerMeta?.platform || 'Android'})`
-                  : 'Scan QR or open the URL below in Chrome on your Nothing Phone (3a) Pro'}
+                  : 'Scan QR or enter the code inside the DeskCast Android APK'}
               </p>
             </div>
 
             {primaryLan && (
-              <div className="flex items-center gap-1 p-1 rounded-lg bg-[#EBEBE6] dark:bg-[#090A0D] border border-[#DCDCD4] dark:border-[#242834]">
+              <div className="flex items-center gap-1 p-1 rounded-lg bg-[#EAEAE4] dark:bg-[#08090C] border border-[#DCDCD4] dark:border-[#222633]">
                 <button
                   type="button"
                   onClick={() => setUseLanIp(false)}
@@ -140,12 +141,12 @@ export function WifiPairingPanel({
                 type="text"
                 readOnly
                 value={senderUrl}
-                className="flex-1 h-9 px-3 rounded-lg bg-[#F5F5F2] dark:bg-[#090A0D] border border-[#DCDCD4] dark:border-[#262B38] font-mono text-xs text-[#5A606E] dark:text-[#9499A6] focus:outline-none"
+                className="flex-1 h-9 px-3 rounded-lg bg-[#F4F4F0] dark:bg-[#08090C] border border-[#DCDCD4] dark:border-[#262B38] font-mono text-xs text-[#5A606E] dark:text-[#9499A6] focus:outline-none"
               />
               <button
                 type="button"
-                onClick={() => copyValue('url', senderUrl)}
-                className="h-9 px-3 rounded-lg bg-[#F5F5F2] dark:bg-[#181B22] hover:bg-[#EAEAE4] dark:hover:bg-[#222631] border border-[#DCDCD4] dark:border-[#2A2F3D] text-xs font-medium text-[#111318] dark:text-white flex items-center gap-1.5 shrink-0"
+                onClick={() => void copyValue('url', senderUrl)}
+                className="h-9 px-3 rounded-lg bg-[#F4F4F0] dark:bg-[#171A22] hover:bg-[#E7E7E0] dark:hover:bg-[#202430] border border-[#DCDCD4] dark:border-[#292E3C] text-xs font-medium text-[#111318] dark:text-white inline-flex items-center gap-1.5 shrink-0"
               >
                 {copiedKey === 'url' ? <Check className="w-3.5 h-3.5 text-[#10B981]" /> : <Copy className="w-3.5 h-3.5" />}
                 {copiedKey === 'url' ? 'Copied' : 'Copy'}
@@ -154,11 +155,56 @@ export function WifiPairingPanel({
           </section>
 
           <div className="lg:col-span-7 flex flex-col gap-6">
-            <section className="rounded-xl bg-white dark:bg-[#111318] border border-[#DCDCD4] dark:border-[#242834] p-6 flex flex-col gap-4">
+            {/* Android APK Automated Build Guide */}
+            <section className="studio-panel rounded-2xl bg-white dark:bg-[#111318] border border-[#DCDCD4] dark:border-[#222633] p-6 flex flex-col gap-4">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Download className="w-4 h-4 text-[#E11D48]" />
+                  <h2 className="text-sm font-semibold text-[#111318] dark:text-[#F5F5F2]">
+                    Installable Android APK (GitHub Actions Ready)
+                  </h2>
+                </div>
+                <span className="text-xs font-mono text-[#5A606E] dark:text-[#8E94A3]">
+                  DeskCast-Nothing3aPro.apk
+                </span>
+              </div>
+
+              <ol className="text-xs text-[#5A606E] dark:text-[#9499A6] space-y-1.5 list-decimal list-inside leading-relaxed">
+                <li>
+                  Click <strong className="text-[#111318] dark:text-[#F5F5F2]">Save to GitHub</strong> in the top toolbar to push this repo.
+                </li>
+                <li>
+                  Open your repository’s <strong className="text-[#111318] dark:text-[#F5F5F2]">Actions</strong> tab → <strong className="text-[#111318] dark:text-[#F5F5F2]">Build DeskCast Android APK</strong> → download the compiled <code className="font-mono text-[#E11D48]">DeskCast-Nothing3aPro.apk</code> artifact.
+                </li>
+                <li>
+                  Install on your Nothing Phone (3a) Pro, open the app’s <strong className="text-[#111318] dark:text-[#F5F5F2]">PC Server</strong> tab, and paste your server address below:
+                </li>
+              </ol>
+
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  readOnly
+                  value={baseOrigin}
+                  className="flex-1 h-9 px-3 rounded-lg bg-[#F4F4F0] dark:bg-[#08090C] border border-[#DCDCD4] dark:border-[#262B38] font-mono text-xs text-[#111318] dark:text-[#E2E4EA] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => void copyValue('server', baseOrigin)}
+                  className="h-9 px-3.5 rounded-lg bg-[#E11D48] hover:bg-[#BE123C] text-white text-xs font-medium inline-flex items-center gap-1.5 shrink-0"
+                >
+                  {copiedKey === 'server' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedKey === 'server' ? 'Copied Server URL' : 'Copy Server URL'}
+                </button>
+              </div>
+            </section>
+
+            {/* Audio Playback Output */}
+            <section className="studio-panel rounded-2xl bg-white dark:bg-[#111318] border border-[#DCDCD4] dark:border-[#222633] p-6 flex flex-col gap-4">
               <div>
                 <h2 className="text-sm font-semibold text-[#111318] dark:text-[#F5F5F2]">Audio Playback Output</h2>
                 <p className="text-xs text-[#5A606E] dark:text-[#9499A6] mt-1">
-                  Switch any time with <kbd className="font-mono text-[#111318] dark:text-white px-1.5 py-0.5 bg-[#EBEBE6] dark:bg-[#1C2029] rounded">M</kbd>. Phone Speakers is selected by default when your PC has no speakers.
+                  Switch any time with <kbd className="font-mono text-[#111318] dark:text-white px-1.5 py-0.5 bg-[#EAEAE4] dark:bg-[#1C2029] rounded">M</kbd>. Phone Speakers is default when your PC has no speakers.
                 </p>
               </div>
 
@@ -166,10 +212,10 @@ export function WifiPairingPanel({
                 <button
                   type="button"
                   onClick={() => onChangeAudioMode('phone')}
-                  className={`p-4 rounded-lg border text-left transition-colors ${
+                  className={`p-4 rounded-xl border text-left transition-colors ${
                     audioMode === 'phone'
                       ? 'bg-[#FFF1F2] dark:bg-[#231017] border-[#E11D48]'
-                      : 'bg-[#F5F5F2] dark:bg-[#0D0F14] border-[#DCDCD4] dark:border-[#242834] hover:border-[#B5B5AC] dark:hover:border-[#363B4B]'
+                      : 'bg-[#F4F4F0] dark:bg-[#0C0E13] border-[#DCDCD4] dark:border-[#242834]'
                   }`}
                 >
                   <div className="flex items-center gap-2 text-sm font-semibold text-[#111318] dark:text-[#F5F5F2]">
@@ -177,17 +223,17 @@ export function WifiPairingPanel({
                     Phone Speakers (Default)
                   </div>
                   <p className="text-xs text-[#5A606E] dark:text-[#9499A6] mt-1.5 leading-relaxed">
-                    Streams video only to your PC. Sound plays directly from your Nothing Phone (3a) Pro stereo speakers with zero audio encoding lag.
+                    Streams video only to your PC so sound plays directly from your Nothing Phone stereo speakers with zero lag.
                   </p>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onChangeAudioMode('pc')}
-                  className={`p-4 rounded-lg border text-left transition-colors ${
+                  className={`p-4 rounded-xl border text-left transition-colors ${
                     audioMode === 'pc'
                       ? 'bg-[#FFF1F2] dark:bg-[#231017] border-[#E11D48]'
-                      : 'bg-[#F5F5F2] dark:bg-[#0D0F14] border-[#DCDCD4] dark:border-[#242834] hover:border-[#B5B5AC] dark:hover:border-[#363B4B]'
+                      : 'bg-[#F4F4F0] dark:bg-[#0C0E13] border-[#DCDCD4] dark:border-[#242834]'
                   }`}
                 >
                   <div className="flex items-center gap-2 text-sm font-semibold text-[#111318] dark:text-[#F5F5F2]">
@@ -195,13 +241,14 @@ export function WifiPairingPanel({
                     PC Speakers / Headphones
                   </div>
                   <p className="text-xs text-[#5A606E] dark:text-[#9499A6] mt-1.5 leading-relaxed">
-                    Forwards live media audio alongside video to your computer whenever you connect PC speakers or headphones.
+                    Forwards live media audio alongside video to your computer whenever you connect speakers or headphones.
                   </p>
                 </button>
               </div>
             </section>
 
-            <section className="rounded-xl bg-white dark:bg-[#111318] border border-[#DCDCD4] dark:border-[#242834] p-6 flex flex-col gap-4">
+            {/* Video Latency Presets */}
+            <section className="studio-panel rounded-2xl bg-white dark:bg-[#111318] border border-[#DCDCD4] dark:border-[#222633] p-6 flex flex-col gap-4">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-[#111318] dark:text-[#F5F5F2]">Wi-Fi Video Latency Preset</h2>
                 <span className="text-xs text-[#5A606E] dark:text-[#9499A6] font-mono">Hardware H.264 priority</span>
@@ -215,10 +262,10 @@ export function WifiPairingPanel({
                       key={preset.id}
                       type="button"
                       onClick={() => onSelectPreset(preset)}
-                      className={`p-3.5 rounded-lg border text-left transition-colors ${
+                      className={`p-3.5 rounded-xl border text-left transition-colors ${
                         active
                           ? 'bg-[#FFF1F2] dark:bg-[#231017] border-[#E11D48]'
-                          : 'bg-[#F5F5F2] dark:bg-[#0D0F14] border-[#DCDCD4] dark:border-[#242834] hover:border-[#B5B5AC] dark:hover:border-[#363B4B]'
+                          : 'bg-[#F4F4F0] dark:bg-[#0C0E13] border-[#DCDCD4] dark:border-[#242834]'
                       }`}
                     >
                       <div className="text-xs font-semibold text-[#111318] dark:text-[#F5F5F2] font-mono tabular-nums">
@@ -230,14 +277,9 @@ export function WifiPairingPanel({
                 })}
               </div>
 
-              <div className="pt-3 border-t border-[#DCDCD4] dark:border-[#242834] flex flex-col gap-1.5 text-xs text-[#5A606E] dark:text-[#9499A6]">
-                <div className="flex items-center gap-2 text-[#111318] dark:text-[#E2E4EA] font-medium">
-                  <Wifi className="w-3.5 h-3.5 text-[#E11D48]" />
-                  Tips for zero-delay video over Wi-Fi on Nothing Phone (3a) Pro
-                </div>
-                <p>1. Connect both your PC and Nothing Phone to the same 5 GHz Wi-Fi band.</p>
-                <p>2. Keep Audio set to Phone Speakers so WebRTC skips audio jitter buffering.</p>
-                <p>3. For DRM apps or 120 fps zero-lag playback with full custom keyboard mapping, use USB Cable mode.</p>
+              <div className="pt-3 border-t border-[#DCDCD4] dark:border-[#222633] flex items-center gap-2 text-xs text-[#5A606E] dark:text-[#9499A6]">
+                <Wifi className="w-3.5 h-3.5 text-[#E11D48] shrink-0" />
+                <span>Connect both devices to 5 GHz Wi-Fi for lowest wireless delay, or use USB Cable mode for 120 fps zero-buffer streaming.</span>
               </div>
             </section>
           </div>

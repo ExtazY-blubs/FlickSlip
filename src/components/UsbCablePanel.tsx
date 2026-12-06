@@ -214,7 +214,7 @@ export function UsbCablePanel({
         />
 
         {/* Section 2: Zero-Delay Launcher Builder */}
-        <section className="rounded-xl bg-white dark:bg-[#111318] border border-[#DCDCD4] dark:border-[#242834] p-6 flex flex-col gap-5">
+        <section className="studio-panel rounded-2xl bg-white dark:bg-[#111318] border border-[#DCDCD4] dark:border-[#222633] p-6 flex flex-col gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold text-[#111318] dark:text-[#F5F5F2]">
@@ -458,7 +458,7 @@ export function UsbCablePanel({
 
         {/* Section 3: Real WebUSB Hardware Inspector & USB Video Input */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <section className="rounded-xl bg-white dark:bg-[#111318] border border-[#DCDCD4] dark:border-[#242834] p-6 flex flex-col gap-4">
+          <section className="studio-panel rounded-2xl bg-white dark:bg-[#111318] border border-[#DCDCD4] dark:border-[#222633] p-6 flex flex-col gap-4">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-[#111318] dark:text-[#F5F5F2]">
                 USB Hardware Detection (WebUSB)

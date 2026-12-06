@@ -153,7 +153,7 @@ export function KeyboardMappingPanel({
     : '';
 
   return (
-    <section className="rounded-xl bg-white dark:bg-[#111318] border border-[#DCDCD4] dark:border-[#242834] p-6 flex flex-col gap-5">
+    <section className="studio-panel rounded-2xl bg-white dark:bg-[#111318] border border-[#DCDCD4] dark:border-[#222633] p-6 flex flex-col gap-5">
       {/* Header & Controls */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>

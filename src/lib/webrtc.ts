@@ -174,7 +174,30 @@ export async function readRealWebRtcStats(
   }
 }
 
-export function getWebSocketUrl(): string {
+export const CUSTOM_SERVER_STORAGE_KEY = 'deskcast.serverUrl.v1';
+
+export function isRunningInsideApk(): boolean {
+  if (typeof window === 'undefined') return false;
+  const win = window as Window & { Capacitor?: { isNativePlatform?: () => boolean } };
+  if (win.Capacitor?.isNativePlatform?.()) return true;
+  // Capacitor Android serves bundled assets from https://localhost or capacitor://localhost
+  return (
+    window.location.protocol === 'capacitor:' ||
+    (window.location.hostname === 'localhost' && window.location.port === '' && /Android/i.test(navigator.userAgent))
+  );
+}
+
+export function getWebSocketUrl(customServerUrl?: string): string {
+  const trimmed = customServerUrl?.trim();
+  if (trimmed) {
+    try {
+      const parsed = new URL(trimmed.startsWith('http') ? trimmed : `http://${trimmed}`);
+      const wsProto = parsed.protocol === 'https:' ? 'wss:' : 'ws:';
+      return `${wsProto}//${parsed.host}/ws`;
+    } catch {
+      // Fallback to current origin
+    }
+  }
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
   return `${protocol}//${window.location.host}/ws`;
 }

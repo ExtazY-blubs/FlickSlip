@@ -2,7 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Cable,
   Camera,
+  Check,
   ClipboardList,
+  Copy,
   Menu,
   MonitorPlay,
   Moon,
@@ -38,10 +40,12 @@ import {
   applyZeroDelayReceiverTuning,
   detectDeviceLabel,
   getWebSocketUrl,
+  isRunningInsideApk,
   readRealWebRtcStats,
   RTC_CONFIG,
   type StatsAccumulator,
 } from './lib/webrtc';
+import { BrandMark } from './components/BrandMark';
 import { MirrorStage } from './components/MirrorStage';
 import { WifiPairingPanel } from './components/WifiPairingPanel';
 import { UsbCablePanel } from './components/UsbCablePanel';
@@ -53,8 +57,8 @@ const THEME_STORAGE_KEY = 'deskcast.theme.v1';
 
 const NAV_ITEMS: Array<{ id: WorkspaceTab; label: string; icon: typeof MonitorPlay }> = [
   { id: 'stage', label: 'Mirror Stage', icon: MonitorPlay },
-  { id: 'wifi', label: 'Wi-Fi Pairing', icon: Wifi },
-  { id: 'usb', label: 'USB Cable', icon: Cable },
+  { id: 'wifi', label: 'Wi-Fi & APK', icon: Wifi },
+  { id: 'usb', label: 'USB & Keys', icon: Cable },
   { id: 'captures', label: 'Captures', icon: Camera },
   { id: 'clipboard', label: 'Clipboard', icon: ClipboardList },
 ];
@@ -74,9 +78,12 @@ export default function App() {
     return 'dark';
   });
 
-  const [isSenderMode, setIsSenderMode] = useState(initialModeParam === 'sender');
+  const [isSenderMode, setIsSenderMode] = useState(
+    initialModeParam === 'sender' || isRunningInsideApk()
+  );
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('stage');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [copiedSidebarCode, setCopiedSidebarCode] = useState(false);
 
   const [roomCode, setRoomCode] = useState('');
   const [networkInfo, setNetworkInfo] = useState<NetworkInfo | null>(null);
@@ -665,15 +672,18 @@ export default function App() {
 
       {/* Left Sidebar Navigation (256px) */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#111318] border-r border-[#DCDCD4] dark:border-[#242834] flex flex-col justify-between transition-transform duration-200 ${
+        className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#101218] border-r border-[#DCDCD4] dark:border-[#202430] flex flex-col justify-between transition-transform duration-200 ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         <div className="flex flex-col">
-          <div className="h-14 px-5 flex items-center justify-between border-b border-[#DCDCD4] dark:border-[#242834]">
-            <span className="font-semibold text-base tracking-tight text-[#111318] dark:text-[#F5F5F2] whitespace-nowrap shrink-0">
-              DeskCast
-            </span>
+          <div className="h-14 px-5 flex items-center justify-between border-b border-[#DCDCD4] dark:border-[#202430]">
+            <div className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
+              <BrandMark className="w-5 h-5 text-[#111318] dark:text-[#F5F5F2]" />
+              <span className="font-semibold text-base tracking-tight text-[#111318] dark:text-[#F5F5F2]">
+                DeskCast
+              </span>
+            </div>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
@@ -706,7 +716,7 @@ export default function App() {
                   className={`h-10 px-3 rounded-lg text-sm font-medium flex items-center justify-between transition-colors whitespace-nowrap ${
                     isActive
                       ? 'bg-[#FFF1F2] dark:bg-[#231017] text-[#111318] dark:text-[#F5F5F2]'
-                      : 'text-[#5A606E] dark:text-[#9499A6] hover:text-[#111318] dark:hover:text-white hover:bg-[#F5F5F2] dark:hover:bg-[#181B22]'
+                      : 'text-[#5A606E] dark:text-[#9499A6] hover:text-[#111318] dark:hover:text-white hover:bg-[#F4F4F0] dark:hover:bg-[#171A22]'
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
@@ -723,13 +733,28 @@ export default function App() {
         </div>
 
         {/* Bottom Theme Switch & Phone Sender Mode */}
-        <div className="p-3 border-t border-[#DCDCD4] dark:border-[#242834] flex flex-col gap-2.5">
-          <div className="px-2 text-xs text-[#5A606E] dark:text-[#7F8594] flex items-center justify-between">
+        <div className="p-3 border-t border-[#DCDCD4] dark:border-[#202430] flex flex-col gap-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              if (!roomCode) return;
+              navigator.clipboard?.writeText(roomCode).catch(() => {});
+              setCopiedSidebarCode(true);
+              setTimeout(() => setCopiedSidebarCode(false), 1400);
+            }}
+            className="px-2.5 py-1.5 rounded-lg hover:bg-[#F4F4F0] dark:hover:bg-[#171A22] text-xs text-[#5A606E] dark:text-[#7F8594] flex items-center justify-between transition-colors"
+            title="Click to copy 6-digit pairing code"
+          >
             <span>Pairing Code</span>
-            <span className="font-mono text-[#111318] dark:text-[#E2E4EA] tabular-nums font-medium">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[#111318] dark:text-[#E2E4EA] tabular-nums font-medium">
               {roomCode ? `${roomCode.slice(0, 3)}-${roomCode.slice(3)}` : '------'}
+              {copiedSidebarCode ? (
+                <Check className="w-3 h-3 text-[#10B981]" />
+              ) : (
+                <Copy className="w-3 h-3 opacity-50" />
+              )}
             </span>
-          </div>
+          </button>
 
           <div className="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-[#EBEBE6] dark:bg-[#090A0D] border border-[#DCDCD4] dark:border-[#242834]">
             <button
