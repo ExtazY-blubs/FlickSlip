@@ -1,0 +1,6 @@
+{
+  "name": "DeskCast",
+  "description": "Mirror your phone screen over the same Wi-Fi network or USB cable with live recording, snapshots, and two-way clipboard sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
